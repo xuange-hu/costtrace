@@ -1,0 +1,49 @@
+{
+  "ledger": [
+    {
+      "id": "call-001",
+      "model": "claude-sonnet-4.6",
+      "session": "s1",
+      "cost": 12.50,
+      "cached_tokens": 1000,
+      "total_tokens": 10000,
+      "line": 5,
+      "attributed": true
+    },
+    {
+      "id": "call-002",
+      "model": "gpt-5.5",
+      "session": "s1",
+      "cost": 8.00,
+      "cached_tokens": 200,
+      "total_tokens": 5000,
+      "line": 12,
+      "attributed": false
+    },
+    {
+      "id": "call-003",
+      "model": null,
+      "session": null,
+      "cost": 3.20,
+      "cached_tokens": 0,
+      "total_tokens": 2000,
+      "line": 20
+    },
+    {
+      "id": "call-004",
+      "model": "claude-sonnet-4.6",
+      "session": "s2",
+      "cost": 15.00,
+      "cached_tokens": 800,
+      "total_tokens": 10000,
+      "line": 28
+    }
+  ],
+  "billing": [
+    {"id": "call-001", "cost": 12.50},
+    {"id": "call-002", "cost": 11.00},
+    {"id": "call-004", "cost": 15.00},
+    {"id": "call-009", "cost": 7.00}
+  ],
+  "sub_agents": ["call-002"]
+}

@@ -1,0 +1,69 @@
+# costtrace
+
+> **把 AI 调用的本地台账与服务端账单端到端对账，让「客户端计量对不上服务端账单」可被定位。**
+
+**解决谁的什么痛点**：客户端计量与服务端账单不一致、缓存失效导致重复计费、子代理调用被打包进「一次对话」无法归因。
+
+## 为什么需要它
+
+客户端计量与服务端账单不一致、缓存失效导致重复计费、子代理调用被打包进「一次对话」无法归因。
+
+costtrace 把这些信号变成**可复核的证据**：每条结论带 `file:line` 与规则 ID，
+你不必信任工具，可以自己验证。
+
+## 快速开始（中文）
+
+```bash
+# 1. 安装（零依赖，Python 3.10+）
+pip install -e .
+
+# 2. 跑一次审计（用自带的真实夹具）
+costtrace --input config/costtrace.json --fail-on high
+
+# 3. 接入 CI 门禁
+costtrace --input config/costtrace.json --fail-on critical
+```
+
+输出含 local/billed/delta/findings，每条带 ledger:line 与规则 ID
+
+## Installation
+
+```bash
+pip install -e .
+```
+
+Requires Python 3.10+. Zero third-party dependencies.
+
+## Quick Start
+
+```bash
+costtrace --input config/costtrace.json --fail-on high
+```
+
+## Rules
+
+| 规则 ID | 级别 | 说明 |
+|---|---|---|
+| `CT001` | critical | 本地台账总额与服务端账单偏差超容差 |
+| `CT002` | high | 账单有记录但本地台账无对应条目 |
+| `CT003` | high | 本地有记录但未计费，疑似缓存失效 |
+| `CT004` | medium | 子代理调用未在计费中单独归因 |
+| `CT005` | medium | 缓存 token 比率低于预期，疑似缓存未命中 |
+| `CT006` | low | 台账条目缺少模型或会话标签 |
+
+## Design identity
+
+- **Evidence-based output** — every finding carries a `file:line` and rule ID, reproducible not trusted.
+- **Silence is failure** — skips and zero-results always emit a visible note.
+- **text/json share one Report** — both exits give the same conclusion.
+- **Zero dependencies** — standard library only.
+
+## Limitations
+
+- 输入格式为 JSON 台账/清单，不直接解析各 AI CLI 的原生日志格式。
+- 阈值（ceiling/tolerance）为默认值，需按实际环境调参。
+- 不做运行时拦截，只做离线审计与门禁判定。
+
+## License
+
+MIT
