@@ -1,5 +1,9 @@
 # costtrace
 
+![tests](https://img.shields.io/badge/tests-15%20passing-brightgreen)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 > **把 AI 调用的本地台账与服务端账单端到端对账，让「客户端计量对不上服务端账单」可被定位。**
 
 **解决谁的什么痛点**：客户端计量与服务端账单不一致、缓存失效导致重复计费、子代理调用被打包进「一次对话」无法归因。

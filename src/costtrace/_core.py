@@ -78,6 +78,7 @@ def analyze(data: dict, *, tolerance: float = 0.05,
     r.scanned = len(ledger)
     billed_ids = set()
     r.billed_total = sum(_num(b.get("cost")) for b in billing if isinstance(b, dict))
+    ledger_ids = {e.get("id") for e in ledger if isinstance(e, dict) and e.get("id")}
 
     for i, entry in enumerate(ledger):
         if not isinstance(entry, dict):
@@ -121,7 +122,7 @@ def analyze(data: dict, *, tolerance: float = 0.05,
         if not isinstance(b, dict):
             continue
         bid = b.get("id")
-        if bid and bid not in {e.get("id") for e in ledger if isinstance(e, dict)}:
+        if bid and bid not in ledger_ids:
             r.add("CT002", f"billing id={bid}",
                   f"billing record {bid} has no matching local ledger entry")
 
