@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] - 2026-12-29
+
+### Fixed
+- 修复 findings 文本渲染按严重度排序（此前 medium 被字典序排到 low 之后）
+- 修复 billing 对账 O(n^2) 与非 dict ledger 崩溃，预计算 ledger_ids
 ## [0.1.0] - 2026-12-28
 
 ### Added
